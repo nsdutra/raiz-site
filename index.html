@@ -2,7 +2,16 @@
 <!--
   ============================================================================
   RAIZ PATRIMÔNIO — Landing Page (index.html)
-  VERSÃO: v4.4.0 · LINHAS: 1577 · 2026-10-11
+  VERSÃO: v4.5.0 · LINHAS: 1591 · 2026-11-13
+  NOVIDADES v4.5.0 — preço de tabela com desconto de lançamento (demanda e619156c, sessão 20261113-0654-upsell-licencas;
+    PLANO_EXECUCAO_UPSELL_LICENCAS_RAIZ v1.0.0 F1, de acordo do Nicola 13/11/2026 06:54): o cliente paga o mesmo de antes
+    (R$ 69 · R$ 149 · R$ 279) e o preço de tabela aparece riscado (R$ 99 · R$ 209 · R$ 399), lido de preco_referencia em
+    fn_ofertas_landing_ativas() (v3). Sai a promo de 3 meses do Patrimônio (R$ 89). Nota do desconto de lançamento (até
+    31/03/2027 ou os 50 primeiros clientes pagantes, garantido enquanto a assinatura estiver ativa). FAQ "Quanto custa?" e
+    link do Premium com o Método R.A.I.Z.
+
+  --- HISTÓRICO ANTERIOR (v4.4.0) ---
+  VERSÃO: v4.4.0 · LINHAS-ANT: 1577 · 2026-10-11
   NOVIDADES v4.4.0 — marca e ramos (demanda 680ee9f8, sessão 20261011-1120-marca-ramos; plano aprovado pelo Nicola
     11/10/2026 11:20): favicon com o símbolo da marca (árvore com raízes e 5 pontas nas cores dos ramos, o mesmo do
     ícone do app; sai o "R" dourado), theme-color #1e3a32, apple-touch-icon do app, símbolo ao lado de "Raiz Patrimônio"
@@ -569,6 +578,8 @@
   .price-card.featured{border:2px solid var(--brass);box-shadow:0 20px 50px -32px rgba(21,42,36,.5)}
   .price-big{font-family:"Bricolage Grotesque";font-size:38px;font-weight:800;color:var(--pine);margin-top:12px}
   .price-small{font-size:13px;color:var(--sage)}
+  .price-de{font-family:Inter,system-ui,sans-serif;font-size:16px;font-weight:500;color:var(--sage);text-decoration:line-through;margin-right:6px}
+  .price-desc{display:block;font-size:12px;font-weight:600;color:#2f8b57;margin-top:2px}
   .price-list{list-style:none;padding:0;margin:18px 0}.price-list li{margin:9px 0;font-size:14px;color:#46544f}
   .evolve-box{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
   .mini-note{font-size:12px;color:var(--sage);margin-top:10px;line-height:1.5}
@@ -880,22 +891,23 @@
            se a chamada a fn_ofertas_landing_ativas() falhar (rede, RLS, schema não
            exposto) — nunca deixamos a seção de preços vazia. -->
       <div class="price-card reveal" data-plano-fallback="essencial">
-        <h3>Essencial</h3><div class="price-big">R$ 69<span style="font-size:16px">/mês</span></div><div class="price-small">teste grátis por 7 dias</div>
+        <h3>Essencial</h3><div class="price-big"><span class="price-de">R$ 99</span>R$ 69<span style="font-size:16px">/mês</span></div><div class="price-small">teste grátis por 7 dias</div>
         <ul class="price-list"><li>✓ Até 5 imóveis (ou outros ativos)</li><li>✓ Imóveis, contratos e recibos</li><li>✓ Recebimentos e cobranças</li><li>✓ Anexar minutas de contratação</li><li>✓ Conciliação manual</li><li>— Sem distribuição, despesas ou relatórios para contabilidade</li></ul>
         <a class="btn btn-ghost" href="#trial" onclick="selecionarPlano('essencial')">Testar Essencial</a>
       </div>
       <div class="price-card featured reveal" data-plano-fallback="patrimonio">
-        <span class="coming">Recomendado</span><h3>Patrimônio</h3><div class="price-big">R$ 89<span style="font-size:16px">/mês</span></div><div class="price-small">nos 3 primeiros meses · depois R$ 149/mês (preço cheio) · teste grátis por 14 dias</div>
+        <span class="coming">Recomendado</span><h3>Patrimônio</h3><div class="price-big"><span class="price-de">R$ 209</span>R$ 149<span style="font-size:16px">/mês</span></div><div class="price-small">teste grátis por 14 dias</div>
         <ul class="price-list"><li>✓ Até 20 imóveis (ou outros ativos)</li><li>✓ Tudo do Essencial</li><li>✓ Conciliação manual + extratos bancários</li><li>✓ Distribuição entre sócios</li><li>✓ Relatórios para contabilidade</li><li>✓ Anexar minutas</li></ul>
         <a class="btn btn-primary" href="#trial" onclick="selecionarPlano('patrimonio')">Testar Patrimônio</a>
       </div>
       <div class="price-card reveal" data-plano-fallback="plus">
-        <h3>Plus</h3><div class="price-big">R$ 279<span style="font-size:16px">/mês</span></div><div class="price-small">teste assistido de 30 dias</div>
+        <h3>Plus</h3><div class="price-big"><span class="price-de">R$ 399</span>R$ 279<span style="font-size:16px">/mês</span></div><div class="price-small">teste assistido de 30 dias</div>
         <ul class="price-list"><li>✓ Até 50 imóveis (ou outros ativos)</li><li>✓ Tudo do Patrimônio</li><li>✓ Despesas patrimoniais</li><li>✓ Maior capacidade de uso</li><li>✓ Relatórios avançados para contabilidade</li></ul>
         <a class="btn btn-ghost" href="#trial" onclick="selecionarPlano('plus')">Testar Plus</a>
       </div>
     </div>
-    <p class="mini-note" style="text-align:center;margin-top:18px">Acima de 50 itens, carteiras maiores têm proposta personalizada: <a href="/premium/" style="color:var(--brass-deep);font-weight:600" onclick="trackEvento('cta_click','cta_click:conhecer_premium')">conheça o Raiz Premium</a>. * R.AI.Z, recursos de IA/WhatsApp e controle de ativos possuem franquias de uso proporcionais ao plano; pacotes adicionais podem ser contratados conforme necessidade.</p>
+    <p class="mini-note" style="text-align:center;margin-top:18px"><b>Desconto de lançamento:</b> o valor riscado é o preço de tabela. Quem assinar até 31/03/2027, ou entre os 50 primeiros clientes, paga o valor com desconto enquanto a assinatura estiver ativa.</p>
+    <p class="mini-note" style="text-align:center;margin-top:8px">Acima de 50 itens, carteiras maiores têm o <a href="/premium/" style="color:var(--brass-deep);font-weight:600" onclick="trackEvento('cta_click','cta_click:conhecer_premium')">Raiz Premium, com o Método R.A.I.Z</a>. * R.AI.Z, recursos de IA/WhatsApp e controle de ativos possuem franquias de uso proporcionais ao plano; pacotes adicionais podem ser contratados conforme necessidade.</p>
   </div>
 </section>
 
@@ -1116,7 +1128,7 @@
     <details><summary>Dá pra cadastrar outros bens, além de imóveis?</summary><p>Sim. O mesmo painel já cadastra veículos, embarcações de lazer, obras de arte, coleções e seguro de vida/proteção pessoal — cada um com seus próprios documentos e controle de vencimento, dentro do limite do seu plano.</p></details>
     <details><summary>O que eu consigo fazer pelo WhatsApp?</summary><p>O R.AI.Z já apoia consultas de pendências, busca de imóvel/contrato, comprovantes, recibos, análise de documentos por IA e Vitrine. O app continua sendo a visão completa e o histórico da operação. Novas jornadas, como onboarding e alertas contextuais, estão em evolução.</p></details>
     <details><summary>Meus dados ficam seguros?</summary><p>Sim. Suas informações ficam armazenadas em infraestrutura Supabase (banco de dados profissional), com acesso restrito apenas às pessoas que você autorizar. Cada cliente tem seu próprio ambiente, isolado e seguro. Você continua dono dos seus dados — pode exportar e fazer backup quando quiser. Como o sistema lida com contratos e dados de inquilinos, o tratamento segue os princípios da LGPD.</p></details>
-    <details><summary>Quanto custa?</summary><p>Três planos: Essencial (R$ 69/mês, até 5 itens), Patrimônio (R$ 149/mês, R$ 89/mês nos 3 primeiros meses, até 20 itens — recomendado) e Plus (R$ 279/mês, até 50 itens). Carteiras acima de 50 têm proposta personalizada. A Importação Assistida é opcional, com valores de referência: R$ 199 (planilhas e PDF), R$ 499 (documentos e fotos) ou sob cotação (histórico de recebimentos/pagamentos) — orçamento final sempre confirmado depois de avaliarmos sua base.</p></details>
+    <details><summary>Quanto custa?</summary><p>Três planos, com desconto de lançamento sobre o preço de tabela: Essencial (R$ 69/mês; tabela R$ 99; até 5 itens), Patrimônio (R$ 149/mês; tabela R$ 209; até 20 itens — recomendado) e Plus (R$ 279/mês; tabela R$ 399; até 50 itens). O desconto vale para quem assinar até 31/03/2027 ou estiver entre os 50 primeiros clientes, e fica garantido enquanto a assinatura estiver ativa. Carteiras acima de 50 itens têm o Raiz Premium, com o Método R.A.I.Z. A Importação Assistida é opcional, com valores de referência: R$ 199 (planilhas e PDF), R$ 499 (documentos e fotos) ou sob cotação (histórico de recebimentos/pagamentos) — orçamento final sempre confirmado depois de avaliarmos sua base.</p></details>
     <details><summary>O que entra na Importação Assistida?</summary><p>Você pode nos mandar planilhas (cadastro de imóveis, contratos, histórico de recebimentos), documentos (contratos assinados, matrícula, escritura, IPTU, apólices, comprovantes) e fotos (do imóvel ou de documentos, quando não tiver o PDF à mão). A gente cadastra os dados e vincula os documentos ao imóvel ou bem certo, sempre que houver informação suficiente pra isso. Planilhas e documentos em texto entram no pacote de R$ 199 (referência); documentos escaneados ou fotografados entram no pacote de R$ 499 (referência); histórico de recebimentos/pagamentos é sempre orçado à parte.</p></details>
     <details><summary>Funciona no iPhone e no Android?</summary><p>Sim. Instala como aplicativo nos dois, e o mesmo sistema abre no computador pelo navegador. Você tem acesso sincronizado em todos os dispositivos.</p></details>
   </div>
@@ -1433,7 +1445,10 @@ footer.rf a.rf-btn:hover{border-color:#c68a3b}
           const menor = pagas.reduce(function(a, b) { return (b.preco < a.preco ? b : a); });
           const priceBig = card.querySelector('.price-big');
           if (priceBig && menor.preco) {
-            priceBig.innerHTML = 'R$ ' + Number(menor.preco).toFixed(0) + '<span style="font-size:16px">/mês</span>';
+            // v4.5.0 — preço de tabela (preco_referencia) riscado antes do valor cobrado
+            const ref = Number(menor.preco_referencia);
+            priceBig.innerHTML = (ref > Number(menor.preco) ? '<span class="price-de">R$ ' + ref.toFixed(0) + '</span>' : '') +
+              'R$ ' + Number(menor.preco).toFixed(0) + '<span style="font-size:16px">/mês</span>';
           }
         }
       });

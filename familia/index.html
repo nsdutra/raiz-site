@@ -2,7 +2,13 @@
 <!--
   ============================================================================
   RAIZ FAMÍLIA — Landing da frente Família (familia/index.html)
-  VERSÃO: v1.2.0 · LINHAS: 612 · 2026-11-23
+  VERSÃO: v1.3.0 · LINHAS: 621 · 2026-11-29
+  NOVIDADES v1.3.0 — sessão 20261129-0035-site-f1, demanda e619156c (PLANO_EXECUCAO_UPSELL_LICENCAS_RAIZ v1.0.0 F1, de acordo
+    do Nicola 13/11/2026 06:54; publicação pedida em 29/11 00:35): preço de tabela com desconto de lançamento reaplicado
+    sobre a v1.2.0 do convite do lead — os valores cobrados não mudam (R$ 69 · R$ 99 · R$ 279); o preço de tabela aparece
+    riscado (R$ 99 · R$ 139 · R$ 399) e a nota do desconto de lançamento entra embaixo dos planos.
+  --- v1.2.0 ---
+  VERSÃO-ANT: v1.2.0 · LINHAS-ANT: 612 · 2026-11-23
   NOVIDADES v1.2.0 — sessão 20261123-1348-lead-ramos, demanda 2be7ea1c (FICHA_LEAD_RAMOS_ROBO_RAIZ v1.2.0, de acordo do Nicola
     23/11/2026 20:23): a página lê o convite do lead (?c=<token>, fn_convite_pessoal_ler) — o nome já vem preenchido e o
     acesso fica contado no convite; o evento de página guarda o convite. Achado na mesma entrega (DEM-09): o teste criado
@@ -173,6 +179,7 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stro
 .plano .ex{background:var(--fam-tint);border-radius:12px;padding:12px 14px;font-size:14.5px;color:#3e4744}
 .plano .ex b{display:block;color:var(--fam);font-size:13px;margin-bottom:2px}
 .plano .val{font-size:15px;color:var(--muted)}
+.plano .val s{font-size:15px;color:var(--muted);margin-right:6px}
 .plano .val b{font-family:"Bricolage Grotesque",sans-serif;font-size:26px;color:var(--ink)}
 .plano .btn{margin-top:auto}
 .selo{align-self:flex-start;background:var(--fam);color:#fff;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
@@ -475,18 +482,19 @@ details p{color:var(--muted);margin:10px 0 0}
   <div class="planos">
     <article class="plano"><h3>Essencial</h3><div class="qtd">5 <small>cadastros</small></div>
       <div class="ex"><b>Por exemplo</b>2 adultos, 1 criança, 1 carro e 1 casa</div>
-      <div class="val"><b>R$ 69</b>/mês</div>
+      <div class="val"><s>R$ 99</s><b>R$ 69</b>/mês</div>
       <a class="btn btn-ghost" style="color:var(--fam)" href="#cadastro" data-oferta="familia-essencial">Testar o Essencial</a></article>
     <article class="plano dest"><span class="selo">Recomendado</span><h3>Essencial Ampliado</h3><div class="qtd">10 <small>cadastros</small></div>
       <div class="ex"><b>Por exemplo</b>2 adultos, 2 crianças, 2 carros, 1 casa e 1 pet, e ainda sobram 2 para a casa de praia ou os avós</div>
-      <div class="val"><b>R$ 99</b>/mês</div>
+      <div class="val"><s>R$ 139</s><b>R$ 99</b>/mês</div>
       <a class="btn btn-fam" href="#cadastro" data-oferta="familia-ampliado">Testar o Essencial Ampliado</a></article>
     <article class="plano"><h3>Plus</h3><div class="qtd">20 <small>cadastros</small></div>
       <div class="ex"><b>Por exemplo</b>três gerações: 4 adultos, 2 avós, 4 crianças, 4 carros, 3 casas, 2 pets e 1 lancha</div>
-      <div class="val"><b>R$ 279</b>/mês</div>
+      <div class="val"><s>R$ 399</s><b>R$ 279</b>/mês</div>
       <a class="btn btn-ghost" style="color:var(--fam)" href="#cadastro" data-oferta="familia-plus">Testar o Plus</a></article>
   </div>
   <p class="note" style="text-align:center">Todos os planos incluem os avisos da família, a leitura de documentos por IA e a Raiz IA no app e no WhatsApp. O que está marcado "em breve" entra em todos os planos quando chegar.</p>
+  <p class="note" style="text-align:center;margin-top:6px">O valor riscado é o preço de tabela. Com o desconto de lançamento, quem assinar até 31/03/2027, ou estiver entre os 50 primeiros clientes, paga o valor menor enquanto a assinatura estiver ativa.</p>
 </div></section>
 
 <section class="sec" id="cadastro"><div class="wrap two" style="align-items:start">
