@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- sitemap.xml · Versão: 1.1.0 · 11/10/2026 · entra /familia/ (landing Raiz Família, demanda 680ee9f8). Versão anterior: 1.0.0 (só a home). -->
+<!-- sitemap.xml · Versão: 1.2.0 · 31/12/2026 · entra /investimentos/ (landing Raiz Investimentos, demanda 2be7ea1c). Versão anterior: 1.1.0 · 11/10/2026 · entra /familia/ (landing Raiz Família, demanda 680ee9f8). Versão anterior: 1.0.0 (só a home). -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://raizpatrimonio.com.br/</loc>
@@ -10,6 +10,12 @@
   <url>
     <loc>https://raizpatrimonio.com.br/familia/</loc>
     <lastmod>2026-10-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://raizpatrimonio.com.br/investimentos/</loc>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

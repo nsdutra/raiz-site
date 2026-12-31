@@ -2,7 +2,13 @@
 <!--
   ============================================================================
   RAIZ PATRIMÔNIO — Landing Page (index.html)
-  VERSÃO: v4.6.0 · LINHAS: 1595 · 2026-12-30
+  VERSÃO: v4.7.0 · LINHAS: 1602 · 2026-12-31
+  NOVIDADES v4.7.0 — link "Para investir" (/investimentos/) no topo, ao lado de "Para a família" (demanda 2be7ea1c, sessão
+    20261231-0005-ramos-f6; pedido do Nicola 31/12/2026 00:03). O menu
+    recolhe abaixo de 1180 px (antes 860), para não quebrar em duas linhas. Textos, planos, cadastro e tracking intocados.
+
+  --- v4.6.0 ---
+  VERSÃO-ANT: v4.6.0 · LINHAS-ANT: 1595 · 2026-12-30
   NOVIDADES v4.6.0 — cadastro do teste (demanda 66aff76c, sessão 20261230-2240-site-cadastro; aprovado pelo Nicola em
     30/12/2026 22:36): quem ficou com o login criado e a empresa não consegue terminar com a mesma senha, e o registro do
     erro passa a dizer a etapa e o motivo, sem dado pessoal. A regra mora em /cadastro-teste.js, comum às quatro páginas.
@@ -332,8 +338,8 @@
   .logo{font-family:"Bricolage Grotesque";font-weight:800;font-size:19px;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:8px}
   .logo .rz-simb{flex:none} /* v4.4.0 — símbolo da marca */
   .logo .logo-sub{color:var(--brass-deep);font-weight:600}
-  .nav-right{display:flex;align-items:center;gap:22px}
-  .nav-links{display:flex;align-items:center;gap:22px;font-size:14.5px;font-weight:500}
+  .nav-right{display:flex;align-items:center;gap:18px;white-space:nowrap}
+  .nav-links{display:flex;align-items:center;gap:16px;font-size:14px;font-weight:500;white-space:nowrap}
   .nav-links a{text-decoration:none;color:#3c4a45}
   .nav-links a:hover{color:var(--pine)}
   .nav-cta{
@@ -343,7 +349,7 @@
   .nav-cta:hover{background:var(--pine-deep)}
   .nav-toggle{display:none;background:none;border:none;padding:6px;cursor:pointer;color:var(--ink)}
   .nav-toggle svg{width:24px;height:24px}
-  @media(max-width:860px){
+  @media(max-width:1180px){
     .nav-links{
       display:none;position:absolute;top:66px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:0;
       background:var(--paper);border-bottom:1px solid var(--line);
@@ -606,6 +612,7 @@
         <a href="#raiz-whatsapp">R.AI.Z</a>
         <a href="#precos">Preço</a>
         <a href="/familia/">Para a família</a> <!-- v4.4.0 -->
+        <a href="/investimentos/">Para investir</a> <!-- v4.7.0 -->
         <a href="#importacao">Importação</a>
         <a href="https://app.raizpatrimonio.com.br" target="_blank" rel="noopener" onclick="trackEvento('cta_click','cta_click:ja_sou_cliente')"><strong>Já sou cliente</strong></a>
       </nav>
