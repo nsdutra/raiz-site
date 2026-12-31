@@ -2,7 +2,13 @@
 <!--
   ============================================================================
   RAIZ PATRIMÔNIO — Página de convite para amigos (amigos/index.html)
-  VERSÃO: v1.6.0 · LINHAS: 731 · 2026-11-12
+  VERSÃO: v1.7.0 · LINHAS: 737 · 2026-12-30
+  NOVIDADES v1.7.0 — cadastro do teste (demanda 66aff76c, sessão 20261230-2240-site-cadastro; aprovado pelo Nicola em
+    30/12/2026 22:36): quem ficou com o login criado e a empresa não consegue terminar com a mesma senha, e o registro do
+    erro passa a dizer a etapa e o motivo, sem dado pessoal. A regra mora em /cadastro-teste.js, comum às quatro páginas.
+
+  --- v1.6.0 ---
+  VERSÃO-ANT: v1.6.0 · LINHAS-ANT: 731 · 2026-11-12
   NOVIDADES v1.6.0 — CRM F1 (demanda 700f5659 e parte da c390a592, sessão 20261112-0844-crm-f1; ficha aprovada pelo
     Nicola 12/11 08:40): o registro em comercial.eventos_landing passa a levar o CÓDIGO do convite (?c=, o token do
     link pessoal) na coluna convite, que existia e ficava vazia. Assim o Gestão mostra, na linha do tempo do número,
@@ -531,6 +537,7 @@ footer.rf a.rf-btn:hover{border-color:#c68a3b}
   </div>
 </footer>
 
+<script src="/cadastro-teste.js"></script>
 <script>
   // ==========================================================================
   // CONFIGURAÇÃO — v1.2.0: a página mostra as ofertas da ORIGEM abaixo
@@ -694,12 +701,12 @@ footer.rf a.rf-btn:hover{border-color:#c68a3b}
     const ajuda = document.getElementById('f-ajuda').checked;
 
     btn.disabled = true; btn.textContent = 'Criando seu acesso...'; msg('', '');
+    let etapa = 'login';
     try {
-      const { data: s, error: e1 } = await db.auth.signUp({ email, password: senha });
-      if (e1) throw e1;
-      const session = s.session;
+      const { session } = await RaizCadastro.entrar(db, email, senha);
       if (!session) { msg('Conta criada! Confira seu e-mail para confirmar o acesso.', 'ok'); btn.disabled = false; btn.textContent = 'Começar meu teste'; return; }
 
+      etapa = 'empresa';
       const { error: e2 } = await db.rpc('fn_criar_trial_campanha', {
         p_codigo_publico: codigoPorPlano[PLANO],
         p_nome_empresa: empresa,
@@ -717,7 +724,7 @@ footer.rf a.rf-btn:hover{border-color:#c68a3b}
         '&refresh_token=' + encodeURIComponent(session.refresh_token) + '&type=trial_handoff';
     } catch (err) {
       const m = (err && err.message) ? err.message : 'erro desconhecido';
-      track('erro', 'erro:signup');
+      track('erro', 'erro:signup:' + RaizCadastro.motivo(etapa, err));
       msg(m.includes('already registered') || m.includes('já está vinculado')
         ? 'Este e-mail já tem uma conta. Entre pelo app ou use outro e-mail.'
         : 'Não deu para criar seu acesso agora (' + m + '). Tente de novo ou me chame no WhatsApp.', 'erro');

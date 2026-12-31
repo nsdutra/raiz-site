@@ -2,7 +2,13 @@
 <!--
   ============================================================================
   RAIZ FAMÍLIA — Landing da frente Família (familia/index.html)
-  VERSÃO: v1.3.0 · LINHAS: 621 · 2026-11-29
+  VERSÃO: v1.4.0 · LINHAS: 627 · 2026-12-30
+  NOVIDADES v1.4.0 — cadastro do teste (demanda 66aff76c, sessão 20261230-2240-site-cadastro; aprovado pelo Nicola em
+    30/12/2026 22:36): quem ficou com o login criado e a empresa não consegue terminar com a mesma senha, e o registro do
+    erro passa a dizer a etapa e o motivo, sem dado pessoal. A regra mora em /cadastro-teste.js, comum às quatro páginas.
+
+  --- v1.3.0 ---
+  VERSÃO-ANT: v1.3.0 · LINHAS-ANT: 621 · 2026-11-29
   NOVIDADES v1.3.0 — sessão 20261129-0035-site-f1, demanda e619156c (PLANO_EXECUCAO_UPSELL_LICENCAS_RAIZ v1.0.0 F1, de acordo
     do Nicola 13/11/2026 06:54; publicação pedida em 29/11 00:35): preço de tabela com desconto de lançamento reaplicado
     sobre a v1.2.0 do convite do lead — os valores cobrados não mudam (R$ 69 · R$ 99 · R$ 279); o preço de tabela aparece
@@ -568,6 +574,7 @@ footer.rf a.rf-btn:hover{border-color:#c68a3b}
   try{document.getElementById('ano').textContent=new Date().getFullYear()}catch(e){}
 })();
 </script>
+<script src="/cadastro-teste.js"></script>
 <script>
 // Cadastro do teste: auth.signUp → fn_criar_trial_campanha(oferta de origem "familia") → entra no app (mesmo fluxo do /premium)
 (function(){
@@ -595,11 +602,11 @@ footer.rf a.rf-btn:hover{border-color:#c68a3b}
     if(!form.checkValidity()){form.reportValidity();return;}
     var v=function(id){return document.getElementById(id).value.trim();};
     btn.disabled=true;btn.textContent='Criando seu acesso...';msg('','');
+    var etapa='login';
     try{
-      var r1=await db.auth.signUp({email:v('t-email'),password:document.getElementById('t-senha').value});
-      if(r1.error)throw r1.error;
-      var session=r1.data&&r1.data.session;
+      var session=(await RaizCadastro.entrar(db,v('t-email'),document.getElementById('t-senha').value)).session;
       if(!session){msg('Conta criada! Confira seu e-mail para confirmar o acesso.','ok');btn.disabled=false;btn.textContent='Começar meu teste grátis';return;}
+      etapa='empresa';
       var r2=await db.rpc('fn_criar_trial_campanha',{p_codigo_publico:sel.value,p_nome_empresa:v('t-empresa'),p_nome_usuario:v('t-nome'),
         p_whatsapp:v('t-whats'),p_faixa_imoveis:null,p_email:v('t-email'),p_interesse_importacao:false,p_ramo:'familia'});
       if(r2.error)throw r2.error;
@@ -607,7 +614,7 @@ footer.rf a.rf-btn:hover{border-color:#c68a3b}
       msg('Tudo pronto! Abrindo o app...','ok');
       location.href=APP_URL+'/#access_token='+encodeURIComponent(session.access_token)+'&refresh_token='+encodeURIComponent(session.refresh_token)+'&type=trial_handoff';
     }catch(err){
-      var m=(err&&err.message)?err.message:'erro desconhecido';track('erro','erro:signup');
+      var m=(err&&err.message)?err.message:'erro desconhecido';track('erro','erro:signup:'+RaizCadastro.motivo(etapa,err));
       msg(m.indexOf('already registered')>=0||m.indexOf('já está vinculado')>=0?'Este e-mail já tem uma conta. Entre pelo app ou use outro e-mail.'
         :'Não deu para criar seu acesso agora ('+m+'). Tente de novo ou fale com a gente no WhatsApp.','erro');
       btn.disabled=false;btn.textContent='Começar meu teste grátis';

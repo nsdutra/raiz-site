@@ -2,7 +2,13 @@
 <!--
   ============================================================================
   RAIZ PATRIMÔNIO — Landing Page (index.html)
-  VERSÃO: v4.5.0 · LINHAS: 1591 · 2026-11-13
+  VERSÃO: v4.6.0 · LINHAS: 1595 · 2026-12-30
+  NOVIDADES v4.6.0 — cadastro do teste (demanda 66aff76c, sessão 20261230-2240-site-cadastro; aprovado pelo Nicola em
+    30/12/2026 22:36): quem ficou com o login criado e a empresa não consegue terminar com a mesma senha, e o registro do
+    erro passa a dizer a etapa e o motivo, sem dado pessoal. A regra mora em /cadastro-teste.js, comum às quatro páginas.
+
+  --- v4.5.0 ---
+  VERSÃO-ANT: v4.5.0 · LINHAS-ANT: 1591 · 2026-11-13
   NOVIDADES v4.5.0 — preço de tabela com desconto de lançamento (demanda e619156c, sessão 20261113-0654-upsell-licencas;
     PLANO_EXECUCAO_UPSELL_LICENCAS_RAIZ v1.0.0 F1, de acordo do Nicola 13/11/2026 06:54): o cliente paga o mesmo de antes
     (R$ 69 · R$ 149 · R$ 279) e o preço de tabela aparece riscado (R$ 99 · R$ 209 · R$ 399), lido de preco_referencia em
@@ -1189,6 +1195,7 @@ footer.rf a.rf-btn:hover{border-color:#c68a3b}
           (window.onload) detecta esse hash, aplica a sessão via
           setSession() e entra direto, sem pedir login de novo.
      ============================================================================ -->
+<script src="/cadastro-teste.js"></script>
 <script>
   const SUPABASE_URL = "https://oduwpttbbemypiypjsux.supabase.co";
   const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9kdXdwdHRiYmVteXBpeXBqc3V4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUyODEyOTcsImV4cCI6MjEwMDg1NzI5N30.9-cu1CV1wPbo5UH1G2eAsWqsvS54AWNuQZOlifc9a7w";
@@ -1501,19 +1508,15 @@ footer.rf a.rf-btn:hover{border-color:#c68a3b}
     btnTrial.textContent = 'Criando sua conta...';
     mostrarStatusTrial('', '');
 
+    let etapa = 'login';
     try {
-      // 1) Cria o login
-      const { data: signUpData, error: signUpError } = await dbTrial.auth.signUp({
-        email: email,
-        password: senha
-      });
-      if (signUpError) throw signUpError;
+      // 1) Cria o login, ou continua o cadastro que parou no meio
+      const { session } = await RaizCadastro.entrar(dbTrial, email, senha);
 
       // Sessão vem direto do signUp (confirmação de e-mail desligada no
       // projeto) — se algum dia isso mudar, session virá null aqui e
       // precisamos rever esse fluxo (avisar "confira seu e-mail" em vez
       // de redirecionar direto).
-      const session = signUpData.session;
       if (!session) {
         mostrarStatusTrial('Conta criada! Confira seu e-mail para confirmar o acesso.', 'ok');
         btnTrial.disabled = false;
@@ -1535,6 +1538,7 @@ footer.rf a.rf-btn:hover{border-color:#c68a3b}
       // nunca deixa o cadastro travado por falta de plano; esse fallback
       // não recebe o sinal de importação (fora do escopo desta entrega,
       // ver migration). Convite continua 100% preservado.
+      etapa = 'empresa';
       let rpcError;
       if (conviteClienteId) {
         ({ error: rpcError } = await dbTrial.rpc('fn_entrar_trial_convite', {
@@ -1579,7 +1583,7 @@ footer.rf a.rf-btn:hover{border-color:#c68a3b}
       const msgAmigavel = msg.includes('already registered') || msg.includes('já está vinculado')
         ? 'Este e-mail já tem uma conta. Tenta entrar direto pelo app, ou usa outro e-mail.'
         : 'Não deu pra criar sua conta agora (' + msg + '). Tenta de novo ou chama no WhatsApp.';
-      trackEvento('erro', 'erro:trial_signup:plano:' + (planoSelecionado || 'legado'), planoSelecionado);
+      trackEvento('erro', 'erro:trial_signup:plano:' + (planoSelecionado || 'legado') + ':' + RaizCadastro.motivo(etapa, err), planoSelecionado);
       mostrarStatusTrial(msgAmigavel, 'erro');
       btnTrial.disabled = false;
       btnTrial.textContent = 'Começar meu teste grátis';
